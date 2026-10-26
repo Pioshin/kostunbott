@@ -473,7 +473,21 @@
     box.appendChild(a);
   }
 
-  var PAGINE = { home: home, prodotto: prodotto, carrello: carrello, checkout: checkout, assistenza: assistenza, segreta: segreta };
+  /* ---------- archivio (pagina nascosta nello spettrogramma del video) ---------- */
+  function archivio() {
+    var drive = (window.KB_SEGRETO || {}).drive;
+    if (!drive) return;
+    var box = document.getElementById("archivio");
+    box.textContent = "";
+    box.appendChild(el("p", null, "Archivio riespanso. Il contenuto è riservato a chi ha decifrato il segnale."));
+    var a = el("a", "btn", "Apri l'archivio");
+    a.href = drive;
+    a.target = "_blank";
+    a.rel = "noopener";
+    box.appendChild(a);
+  }
+
+  var PAGINE = { home: home, prodotto: prodotto, carrello: carrello, checkout: checkout, assistenza: assistenza, segreta: segreta, archivio: archivio };
   var pagina = document.body.getAttribute("data-pagina");
   if (PAGINE[pagina]) PAGINE[pagina]();
 })();
