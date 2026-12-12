@@ -61,3 +61,20 @@ In fondo alla pagina c'è la sezione **Sticker WhatsApp**: ogni sticker si scari
 
 Si può mettere sul sito come pagina nascosta (es. kostunbott.com/biglietto) e lanciarla con un post: «Fatti una foto con Cynthia. Tagga #Kostunbott: i più disappuntati finiscono nelle nostre storie.»
 Per cambiarla: modificare `crea-biglietto.src.html` e rigenerare con `python3 feste/build-crea.py`. I personaggi scontornati sono in `img/personaggi/` (originali nelle cartelle `media/originali` dei post in `P_AUTHOR_PLATFORM/instagram/posts/`, più Cynthia, Joyl e PenJokEn da ~/Downloads/Ephemera e ~/Downloads/GPE): per aggiungerne uno basta un WebP trasparente lì e una riga in `PERSONAGGI` nel sorgente. Gli addobbi sono SVG in `img/addobbi/` (lista `ADDOBBI`, con la posizione iniziale); gli oggetti sono i prodotti di `assets/` scontornati in `img/oggetti/` (lista `OGGETTI`).
+
+## Lancio del generatore su Instagram
+Indirizzo corto: **https://kostunbott.com/biglietto** (porta a `feste/crea-biglietto.html`). Hashtag della campagna: **#KostunbottFeste**.
+
+**Carosello** (file in `export/carosello/`, 1080×1350): 01 esempio Natale con Cynthia · 02 esempio Capodanno con Sheila · 03 «Crea il tuo biglietto» con la schermata · 04 sticker WhatsApp.
+
+Didascalia:
+Quest'anno gli auguri li fate con noi.
+Caricate una foto, chiamate accanto a voi Hector, Sheila, Cynthia o Krell, mettetevi corna da renna, barba e occhiali 36536. Scaricate il biglietto e mandatelo a chi volete.
+Taggate @kostunbott con #KostunbottFeste: i biglietti più disappuntati finiscono nelle nostre storie.
+🎄 Il generatore è gratis: link in bio (kostunbott.com/biglietto).
+#Kostunbott #KostunbottFeste #GalacticPowder #BuonNatale #Fantascienza
+
+**Storia** dello stesso giorno: slide 03 con adesivo Link a kostunbott.com/biglietto, testo `CREA IL TUO BIGLIETTO`.
+**Reel** (15 s, registrazione dello schermo del telefono): scegli foto → aggiungi Sheila → cappello → ⇄ specchia → scarica.
+**Poi, ogni giorno:** ricondividere nelle storie i biglietti dei follower che taggano. Nei post del calendario aggiungere «Fai il tuo biglietto: link in bio».
+Nota: niente premi in oggetti o denaro per il «biglietto più bello» senza le formalità dei concorsi a premi; la ricondivisione nelle storie va bene.
