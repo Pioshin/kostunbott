@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Kostunbott · Kit Feste 36535</title>
+<style>
+:root{
+  --nero:#0b0c0e;--titanio:#16191d;--bronzo:#c08a4d;--bronzo-chiaro:#e3b581;--crema:#ffe2b8;
+  --fucsia:#ff2e93;--ciano:#7efaff;--testo:#ecebe8;--grigio:#9aa0a6;--rosso:#c8102e;
+  --serif:"Noto Serif",Georgia,serif;--sans:"Noto Sans",Arial,sans-serif;--mono:"Noto Sans Mono","Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:var(--sans);color:var(--testo)}
+/* galleria (senza #) */
+.galleria{display:flex;flex-wrap:wrap;gap:40px;padding:40px;align-items:flex-start}
+.galleria .anteprima{zoom:.33}
+.galleria .anteprima.stk{zoom:.45;background:repeating-conic-gradient(#3a3a3a 0 25%,#2c2c2c 0 50%) 0 0/40px 40px}
+body.solo{background:transparent}
+body.solo .galleria{display:block;padding:0}
+body.solo .anteprima{zoom:1!important;background:none!important}
+body.solo .anteprima:not(.attivo){display:none}
+
+.card{position:relative;overflow:hidden;background:var(--nero);isolation:isolate}
+.p45{width:1080px;height:1350px}.story{width:1080px;height:1920px}.sq{width:1080px;height:1080px}
+.stk{width:512px;height:512px;position:relative}
+
+/* fondi comuni */
+.neve::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+   radial-gradient(3px 3px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(2px 2px at 30% 8%,#fff7 50%,transparent 51%),
+   radial-gradient(4px 4px at 47% 26%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 63% 12%,#fff8 50%,transparent 51%),
+   radial-gradient(3px 3px at 81% 22%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 92% 6%,#fff9 50%,transparent 51%),
+   radial-gradient(3px 3px at 6% 44%,#fff5 50%,transparent 51%),radial-gradient(2px 2px at 22% 60%,#fff6 50%,transparent 51%),
+   radial-gradient(4px 4px at 88% 48%,#fff5 50%,transparent 51%),radial-gradient(2px 2px at 72% 66%,#fff6 50%,transparent 51%),
+   radial-gradient(3px 3px at 40% 74%,#fff4 50%,transparent 51%),radial-gradient(2px 2px at 95% 80%,#fff6 50%,transparent 51%);
+  background-size:540px 540px}
+.vignetta::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 40%,transparent 40%,#000c 100%)}
+.cornice{position:absolute;inset:28px;border:2px solid #c08a4d88;border-radius:18px;pointer-events:none;z-index:5}
+.cornice::before{content:"";position:absolute;inset:8px;border:1px solid #c08a4d44;border-radius:12px}
+.sopra{font:600 26px/1 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--bronzo)}
+.titolo{font-family:var(--serif);font-weight:700;color:var(--crema);line-height:1.02;letter-spacing:-.01em}
+.oro{background:linear-gradient(180deg,#fff3dc 0%,#e3b581 45%,#a8733c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.luce{text-shadow:0 0 18px #c08a4d99,0 0 50px #c08a4d55}
+.piede{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:26px;padding:34px 70px 70px;z-index:4}
+.piede .logo{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 0 10px #000)}
+.piede .marchio{font:900 40px/1 var(--sans);letter-spacing:.18em;color:var(--testo)}
+.piede .claim{font:500 22px/1.2 var(--mono);color:var(--bronzo-chiaro);letter-spacing:.12em;margin-top:8px}
+.libro{display:flex;align-items:center;gap:22px;margin-left:auto;text-align:right}
+.libro img{width:118px;border-radius:4px;box-shadow:0 10px 30px #000,0 0 0 1px #ffffff22;transform:rotate(3deg)}
+.libro p{font:500 20px/1.35 var(--sans);color:var(--grigio)}
+.libro b{display:block;color:var(--crema);font:800 22px/1.2 var(--sans);letter-spacing:.06em}
+.libro .amz{color:var(--ciano);font:700 19px/1.3 var(--mono);letter-spacing:.1em}
+
+/* cappello di Babbo Natale (SVG inline, riusato) */
+.cappello{position:absolute;z-index:3;filter:drop-shadow(0 8px 12px #0009)}
+
+/* === 1. NATALE POST 4:5 === */
+#natale-post{background:radial-gradient(90% 60% at 50% 30%,#1b2a33 0%,#0b0c0e 70%)}
+#natale-post .foto{position:absolute;left:50%;top:345px;transform:translateX(-50%);width:700px;height:600px;border-radius:14px;overflow:visible}
+#natale-post .foto img.h{width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 30px 80px #000,0 0 0 2px #c08a4d66;display:block}
+#natale-post .testa{position:absolute;top:80px;left:0;right:0;text-align:center}
+#natale-post .titolo{font-size:96px}
+#natale-post .sotto{position:absolute;top:975px;left:80px;right:80px;text-align:center}
+#natale-post .sotto .titolo{font-size:58px;white-space:nowrap;font-style:italic;font-weight:600}
+#natale-post .sotto p{font:500 25px/1.4 var(--sans);color:var(--grigio);margin-top:14px}
+#natale-post .piede{padding-bottom:60px}
+
+/* === 2. NATALE STORY === */
+#natale-story{background:linear-gradient(180deg,#120d0a 0%,#0b0c0e 40%,#151a1f 100%)}
+#natale-story .testa{position:absolute;top:150px;left:80px;right:80px;text-align:center}
+#natale-story .titolo{font-size:112px;margin-top:30px}
+#natale-story .testa p{font:500 34px/1.4 var(--sans);color:var(--grigio);margin-top:30px}
+#natale-story .giubbotto{position:absolute;left:50%;top:640px;transform:translateX(-50%);width:480px;height:830px;border-radius:16px;overflow:hidden;box-shadow:0 40px 100px #000,0 0 0 2px #c08a4d77}
+#natale-story .giubbotto img{width:100%;height:100%;object-fit:cover}
+.etichetta{position:absolute;z-index:4;background:var(--crema);color:#2a1a10;font:700 25px/1.25 var(--mono);padding:16px 22px 16px 46px;border-radius:6px 14px 14px 6px;box-shadow:0 10px 24px #000a;max-width:330px}
+.etichetta::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#0b0c0e;box-shadow:inset 0 0 0 3px var(--bronzo)}
+.etichetta small{display:block;font:500 19px/1.3 var(--mono);color:#7a5230;margin-top:4px}
+#natale-story .piede{flex-direction:column;align-items:center;text-align:center;padding-bottom:110px}
+#natale-story .piede .libro{margin:0;text-align:center;flex-direction:row}
+.spunta{display:inline-block;margin-top:12px;font:700 24px/1 var(--mono);letter-spacing:.2em;color:#000;background:var(--ciano);padding:14px 26px;border-radius:6px;box-shadow:0 0 30px #7efaff88}
+
+/* === 3. CAPODANNO POST 4:5 === */
+#capodanno-post{background:radial-gradient(80% 55% at 50% 42%,#2b1830 0%,#0b0c0e 72%)}
+.fuochi{position:absolute;inset:0;z-index:-1}
+#capodanno-post .testa{position:absolute;top:120px;left:0;right:0;text-align:center}
+#capodanno-post .contatore{position:absolute;top:290px;left:0;right:0;text-align:center}
+#capodanno-post .vecchio{font:700 90px/1 var(--mono);color:#5d636b;text-decoration:line-through;text-decoration-color:var(--fucsia);text-decoration-thickness:8px}
+#capodanno-post .freccia{font:400 60px/1 var(--mono);color:var(--bronzo);margin:18px 0}
+#capodanno-post .nuovo{font:900 250px/0.9 var(--serif);letter-spacing:-.02em}
+#capodanno-post .dalla{font:600 23px/1 var(--mono);letter-spacing:.2em;color:var(--bronzo-chiaro);margin-top:26px;text-transform:uppercase}
+#capodanno-post .istruzioni{position:absolute;top:835px;left:110px;right:110px;text-align:center;border:2px dashed #c08a4d88;border-radius:16px;padding:30px 34px;background:#0b0c0ecc}
+#capodanno-post .istruzioni p{font:500 27px/1.35 var(--sans);color:var(--testo)}
+#capodanno-post .istruzioni .parola{display:block;font:900 66px/1.15 var(--mono);color:var(--fucsia);letter-spacing:.06em;margin:10px 0 6px;text-shadow:0 0 24px #ff2e9388}
+#capodanno-post .istruzioni small{font:500 21px/1.3 var(--mono);color:var(--grigio)}
+
+/* === 4. CAPODANNO STORY: propositi === */
+#capodanno-story{background:linear-gradient(180deg,#0b0c0e 0%,#16121c 55%,#0b0c0e 100%)}
+#capodanno-story .testa{position:absolute;top:160px;left:90px;right:90px}
+#capodanno-story .titolo{font-size:118px;margin-top:26px}
+.modulo{position:absolute;top:620px;left:90px;right:90px;background:#ecebe8;color:#14161a;border-radius:10px;padding:46px 50px 40px;box-shadow:0 40px 100px #000;transform:rotate(-1.2deg)}
+.modulo .int{display:flex;justify-content:space-between;font:700 22px/1 var(--mono);letter-spacing:.14em;color:#6b5a48;border-bottom:3px solid #14161a;padding-bottom:18px;margin-bottom:12px}
+.modulo ul{list-style:none}
+.modulo li{display:flex;gap:26px;align-items:flex-start;padding:32px 0;border-bottom:1px dashed #9aa0a6;font:600 36px/1.25 var(--sans)}
+.modulo li small{display:block;font:500 22px/1.3 var(--mono);color:#6b6f75;margin-top:6px}
+.casella{flex:0 0 52px;height:52px;border:4px solid #14161a;border-radius:6px;position:relative;margin-top:2px}
+.casella.x::after{content:"✓";position:absolute;inset:-22px -8px 0 2px;font:900 74px/1 var(--sans);color:var(--rosso)}
+.modulo li.fatto{color:var(--rosso)}
+.modulo .timbro{position:absolute;right:30px;bottom:-60px;transform:rotate(-12deg);border:6px solid var(--rosso);color:var(--rosso);font:900 30px/1.1 var(--mono);letter-spacing:.12em;padding:14px 22px;border-radius:10px;text-align:center;background:#ecebe8e6}
+#capodanno-story .piede{padding-bottom:110px}
+
+/* === 5. LIBRO QUADRATO === */
+#libro-sq{background:radial-gradient(70% 70% at 70% 45%,#2a1d12 0%,#0b0c0e 70%)}
+#libro-sq .cop{position:absolute;right:90px;top:150px;width:410px;border-radius:6px;box-shadow:0 40px 90px #000,0 0 0 1px #ffffff22,0 0 120px #c08a4d44;transform:rotate(4deg)}
+#libro-sq .fiocco{position:absolute;right:300px;top:110px;z-index:3}
+#libro-sq .testo{position:absolute;left:90px;top:150px;width:440px}
+#libro-sq .titolo{font-size:76px;margin:28px 0 30px}
+#libro-sq .testo p{font:500 27px/1.45 var(--sans);color:var(--grigio)}
+#libro-sq .testo p b{color:var(--crema)}
+#libro-sq .piede .libro{display:none}
+#libro-sq .cta{position:absolute;right:90px;top:800px;width:410px;text-align:center}
+
+/* === STICKER === */
+.stk .s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+/* contorno bianco tipo sticker */
+.bordo{filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(4px 4px 0 #fff) drop-shadow(-4px -4px 0 #fff) drop-shadow(4px -4px 0 #fff) drop-shadow(-4px 4px 0 #fff) drop-shadow(0 6px 8px #0006)}
+.pill{background:var(--nero);border-radius:30px;padding:18px 26px;text-align:center}
+.stk .t-oro{font:900 64px/1 var(--serif);color:var(--crema)}
+.stk .t-mono{font:800 30px/1.15 var(--mono);letter-spacing:.06em}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="hat" viewBox="0 0 300 240">
+      <path d="M40 190 C 60 110 110 40 190 30 C 240 25 275 60 268 120 C 262 150 250 160 238 168 C 245 120 228 85 200 90 C 165 98 160 160 170 200 Z" fill="#c8102e"/>
+      <path d="M200 90 C 228 85 245 120 238 168 C 250 160 262 150 268 120 C 262 140 250 148 240 150 C 238 118 225 95 200 90 Z" fill="#8f0b20"/>
+      <path d="M60 165 C 110 150 170 155 200 175" stroke="#ffffff22" stroke-width="10" fill="none"/>
+      <rect x="22" y="172" width="196" height="54" rx="27" fill="#f4f1ea"/>
+      <rect x="22" y="172" width="196" height="54" rx="27" fill="url(#pel)" opacity=".5"/>
+      <circle cx="244" cy="180" r="30" fill="#f4f1ea"/>
+      <circle cx="236" cy="172" r="10" fill="#fff"/>
+    </symbol>
+    <pattern id="pel" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#d8d2c6"/><circle cx="11" cy="10" r="2.5" fill="#d8d2c6"/></pattern>
+    <symbol id="stella" viewBox="0 0 100 100"><path d="M50 0 L58 42 L100 50 L58 58 L50 100 L42 58 L0 50 L42 42 Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="galleria">
+
+<!-- 1 -->
+<div class="anteprima" data-id="natale-post">
+<section class="card p45 neve vignetta" id="natale-post">
+  <div class="cornice"></div>
+  <div class="testa">
+    <p class="sopra">Kostunbott augura</p>
+    <h1 class="titolo oro luce" style="margin-top:22px">Buon Natale</h1>
+  </div>
+  <div class="foto">
+    <img class="h" src="img/hector-primo-piano.jpg" alt="">
+    <svg class="cappello" style="left:210px;top:-96px;width:340px;height:272px;transform:rotate(-8deg)"><use href="#hat"/></svg>
+  </div>
+  <div class="sotto">
+    <h2 class="titolo">…con espressione immutabile.</h2>
+    <p>Dal campione del Torneo Mondiale di Disappunto:<br>72 ore di serenità ininterrotta a tutta Terrax.</p>
+  </div>
+  <div class="piede">
+    <img class="logo" src="img/logo-pulito.png" alt="">
+    <div><div class="marchio">KOSTUNBOTT</div><div class="claim">INDOSSA IL DISAPPUNTO</div></div>
+    <div class="libro"><p><b>GALACTIC POWDER<br>EPHEMERA</b>il romanzo di Hector<br><span class="amz">SU KOSTUNBOTT.COM</span></p><img src="img/copertina-libro.jpg" alt=""></div>
+  </div>
+</section>
+</div>
+
+<!-- 2 -->
+<div class="anteprima" data-id="natale-story">
+<section class="card story neve vignetta" id="natale-story">
+  <div class="cornice"></div>
+  <div class="testa">
+    <p class="sopra">Guida ai regali · 36535</p>
+    <h1 class="titolo oro luce">Il regalo<br>è nelle tasche.</h1>
+    <p>Innumerevoli e insondabili.<br>Qualcosa, da qualche parte, ci sarà.</p>
+  </div>
+  <div class="giubbotto"><img src="img/studio-fronte.jpg" alt=""></div>
+  <div class="etichetta" style="left:70px;top:820px;transform:rotate(-6deg)">Tasca 3<small>un pendolo. forse.</small></div>
+  <div class="etichetta" style="right:60px;top:1000px;transform:rotate(5deg)">Tasca 47<small>cavetto USB, verso sbagliato</small></div>
+  <div class="etichetta" style="left:60px;top:1200px;transform:rotate(-3deg)">Tasca ∞<small>non aprire prima del 25</small></div>
+  <div class="piede">
+    <div class="libro"><img src="img/copertina-libro.jpg" alt="" style="width:130px"><p style="text-align:left"><b>GALACTIC POWDER<br>EPHEMERA</b>Il regalo che entra in<br>qualsiasi tasca.<br><span class="amz">SU KOSTUNBOTT.COM</span></p></div>
+    <span class="spunta">LINK IN BIO ↑</span>
+  </div>
+</section>
+</div>
+
+<!-- 3 -->
+<div class="anteprima" data-id="capodanno-post">
+<section class="card p45 vignetta" id="capodanno-post">
+  <svg class="fuochi" viewBox="0 0 1080 1350">
+    <g stroke-linecap="round" stroke-width="5" fill="none">
+      <g stroke="#ff2e93" opacity=".75" transform="translate(180 250)">
+        <path d="M0 -110V-40M0 40V110M-110 0H-40M40 0H110M-78 -78L-30 -30M30 30L78 78M-78 78L-30 30M30 -30L78 -78"/></g>
+      <g stroke="#7efaff" opacity=".6" transform="translate(900 210) scale(.8)">
+        <path d="M0 -110V-40M0 40V110M-110 0H-40M40 0H110M-78 -78L-30 -30M30 30L78 78M-78 78L-30 30M30 -30L78 -78"/></g>
+      <g stroke="#e3b581" opacity=".7" transform="translate(960 110) scale(.35)">
+        <path d="M0 -110V-40M0 40V110M-110 0H-40M40 0H110M-78 -78L-30 -30M30 30L78 78M-78 78L-30 30M30 -30L78 -78"/></g>
+      <g stroke="#e3b581" opacity=".55" transform="translate(110 600) scale(.4)">
+        <path d="M0 -110V-40M0 40V110M-110 0H-40M40 0H110M-78 -78L-30 -30M30 30L78 78M-78 78L-30 30M30 -30L78 -78"/></g>
+    </g>
+    <g fill="#ffe2b8"><use href="#stella" x="300" y="120" width="26" height="26"/><use href="#stella" x="760" y="420" width="20" height="20"/><use href="#stella" x="80" y="520" width="18" height="18"/><use href="#stella" x="990" y="560" width="24" height="24"/></g>
+  </svg>
+  <div class="cornice"></div>
+  <div class="testa"><p class="sopra">Kostunbott augura</p></div>
+  <div class="contatore">
+    <div class="vecchio">36535</div>
+    <div class="freccia">↓</div>
+    <div class="nuovo oro luce">36536</div>
+    <div class="dalla">Buon anno dalla Secessione Spaziale</div>
+  </div>
+  <div class="istruzioni">
+    <p>Allo scoccare della mezzanotte, giubbotto in mano, tutti insieme:</p>
+    <span class="parola">AZGHEBEPNAI!</span>
+    <small>*pop* idraulico garantito. Fischio di merlo stonato incluso.</small>
+  </div>
+  <div class="piede">
+    <img class="logo" src="img/logo-pulito.png" alt="">
+    <div><div class="marchio">KOSTUNBOTT</div><div class="claim">INDOSSA IL DISAPPUNTO</div></div>
+    <div class="libro"><p><b>GALACTIC POWDER<br>EPHEMERA</b>il romanzo di Hector<br><span class="amz">SU KOSTUNBOTT.COM</span></p><img src="img/copertina-libro.jpg" alt=""></div>
+  </div>
+</section>
+</div>
+
+<!-- 4 -->
+<div class="anteprima" data-id="capodanno-story">
+<section class="card story neve vignetta" id="capodanno-story">
+  <div class="cornice"></div>
+  <div class="testa">
+    <p class="sopra">Modulo Z-99Z · Propositi</p>
+    <h1 class="titolo oro luce">Nel 36536<br>prometto di…</h1>
+  </div>
+  <div class="modulo">
+    <div class="int"><span>OMNI-UFFICIO PROPOSITI</span><span>PRATICA Nº 36536</span></div>
+    <ul>
+      <li><span class="casella"></span><div>Conoscere me stesso.<small>Nosce te ipsum, baby!</small></div></li>
+      <li><span class="casella"></span><div>Inserire il cavetto USB al primo tentativo.<small>La fisica quantistica non è d'accordo.</small></div></li>
+      <li><span class="casella"></span><div>Leggere l'EULA fino in fondo.<small>36.535 pagine. Sala di Lettura Volontaria, 3º piano.</small></div></li>
+      <li><span class="casella"></span><div>Smettere di dire «Se non lo sai, FALLO!»<small>Sono un tecnico. Non posso.</small></div></li>
+      <li class="fatto"><span class="casella x"></span><div>Leggere Galactic Powder Ephemera.<small style="color:#a33">Questo è facile. È su kostunbott.com.</small></div></li>
+    </ul>
+    <div class="timbro">APPROVATO<br><span style="font-size:20px">IN CREDITI KARMICI</span></div>
+  </div>
+  <div class="piede">
+    <img class="logo" src="img/logo-pulito.png" alt="">
+    <div><div class="marchio">KOSTUNBOTT</div><div class="claim">BUON ANNO, TERRAX</div></div>
+    <span class="spunta" style="margin-left:auto">LINK IN BIO ↑</span>
+  </div>
+</section>
+</div>
+
+<!-- 5 -->
+<div class="anteprima" data-id="libro-sq">
+<section class="card sq neve vignetta" id="libro-sq">
+  <div class="cornice"></div>
+  <img class="cop" src="img/copertina-libro.jpg" alt="">
+  <div class="testo">
+    <p class="sopra">Sotto l'albero</p>
+    <h1 class="titolo oro luce">Il giubbotto è esaurito.<br>La storia no.</h1>
+    <p>Il KK1 non si vende: si vince. Ma come l'ha vinto Hector Starborne lo trovate in <b>Galactic Powder Ephemera</b>.</p>
+  </div>
+  <div class="cta"><span class="spunta" style="white-space:nowrap;letter-spacing:.06em;font-size:21px">REGALALO · SU KOSTUNBOTT.COM</span></div>
+  <div class="piede">
+    <img class="logo" src="img/logo-pulito.png" alt="">
+    <div><div class="marchio">KOSTUNBOTT</div><div class="claim">BUONE FESTE DA TERRAX</div></div>
+  </div>
+</section>
+</div>
+
+<!-- STICKER -->
+<div class="anteprima stk" data-id="stk-01-logo-natale">
+  <div class="s bordo">
+    <div style="position:relative;width:360px;height:350px">
+      <img src="img/logo-pulito.png" style="width:330px;position:absolute;left:0;top:30px">
+      <svg style="position:absolute;left:150px;top:-30px;width:230px;height:184px;transform:rotate(14deg)"><use href="#hat"/></svg>
+    </div>
+    <div class="pill" style="margin-top:-30px;padding:10px 24px"><span class="t-mono" style="color:var(--crema);font-size:34px">BUON NATALE</span></div>
+  </div>
+</div>
+
+<div class="anteprima stk" data-id="stk-02-azghebepnai">
+  <div class="s bordo">
+    <svg viewBox="0 0 460 460" style="position:absolute;width:470px;height:470px"><path fill="#ff2e93" d="M230 10 L262 110 L350 40 L330 150 L450 140 L360 215 L455 290 L340 300 L380 410 L280 345 L230 450 L185 345 L80 410 L120 300 L5 290 L100 215 L10 140 L130 150 L110 40 L198 110 Z"/></svg>
+    <div style="position:relative;transform:rotate(-8deg);text-align:center">
+      <div style="font:900 62px/1 var(--mono);color:#fff;text-shadow:4px 4px 0 #0b0c0e">AZGHE-<br>BEPNAI!</div>
+      <div style="font:800 30px/1 var(--mono);color:#0b0c0e;margin-top:10px">*pop*</div>
+    </div>
+  </div>
+</div>
+
+<div class="anteprima stk" data-id="stk-03-nosce">
+  <div class="s bordo">
+    <div style="width:440px;padding:36px 30px;border-radius:40px;background:#2a2e33;border:6px dashed var(--bronzo);text-align:center;transform:rotate(-5deg)">
+      <div style="font:italic 900 70px/1 var(--serif);color:var(--crema)">Nosce te ipsum,</div>
+      <div style="font:900 82px/1.05 var(--serif);color:var(--fucsia)">baby!</div>
+      <div style="font:700 20px/1 var(--mono);color:var(--bronzo-chiaro);letter-spacing:.2em;margin-top:10px">AUGURI DA KOSTUNBOTT</div>
+    </div>
+  </div>
+</div>
+
+<div class="anteprima stk" data-id="stk-04-error404">
+  <div class="s bordo">
+    <div style="width:430px;background:#d7d6cf;border-radius:22px;padding:22px;border:10px solid #2a2e33;box-shadow:inset 0 0 0 3px #9aa0a6">
+      <div style="font:800 22px/1 var(--mono);color:#555;display:flex;justify-content:space-between"><span>OMNI-CORP · e-ink</span><span>●</span></div>
+      <div style="font:900 70px/1 var(--mono);color:#111;margin-top:16px">ERROR 404</div>
+      <div style="font:800 34px/1.15 var(--mono);color:#111;margin-top:10px">REGALO<br>NOT FOUND</div>
+      <div style="font:600 20px/1 var(--mono);color:#444;margin-top:14px">controllare le altre tasche</div>
+    </div>
+  </div>
+</div>
+
+<div class="anteprima stk" data-id="stk-05-buon-36536">
+  <div class="s bordo">
+    <div class="pill" style="padding:30px 34px;transform:rotate(4deg);border:4px solid var(--bronzo)">
+      <div style="font:800 34px/1 var(--mono);color:var(--bronzo-chiaro);letter-spacing:.14em">BUON</div>
+      <div class="oro" style="font:900 128px/1 var(--serif)">36536</div>
+      <div style="font:700 22px/1 var(--mono);color:var(--ciano);letter-spacing:.12em;margin-top:6px">✦ dalla Secessione ✦</div>
+    </div>
+  </div>
+</div>
+
+<div class="anteprima stk" data-id="stk-06-fallo">
+  <div class="s bordo">
+    <div style="background:#ffd400;padding:24px 26px 20px;zoom:.86;border-radius:24px;transform:rotate(-6deg);text-align:center;border:6px solid #0b0c0e">
+      <div style="font:900 50px/1.05 var(--sans);color:#0b0c0e">SE NON LO SAI,</div>
+      <div style="font:900 120px/1 var(--sans);color:var(--fucsia);-webkit-text-stroke:4px #0b0c0e">FALLO!</div>
+    </div>
+  </div>
+</div>
+
+<div class="anteprima stk" data-id="stk-07-hector-babbo">
+  <div class="s bordo">
+    <div style="position:relative;width:380px;height:380px">
+      <div style="width:340px;height:340px;border-radius:50%;overflow:hidden;position:absolute;left:20px;top:40px;background:#111">
+        <img src="img/hector-primo-piano.jpg" style="width:470px;max-width:none;margin-left:-104px;margin-top:12px">
+      </div>
+      <svg style="position:absolute;left:92px;top:-52px;width:240px;height:192px;transform:rotate(-10deg)"><use href="#hat"/></svg>
+      <div class="pill" style="position:absolute;left:-30px;right:-30px;bottom:-20px;padding:10px 12px"><span class="t-mono" style="color:var(--crema);font-size:28px">HO-HO… NO.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="anteprima stk" data-id="stk-08-terzo-tentativo">
+  <div class="s bordo">
+    <div class="pill" style="width:440px;padding:26px 26px;border:4px solid var(--ciano);transform:rotate(-3deg)">
+      <svg viewBox="0 0 200 70" style="width:220px;height:77px"><rect x="10" y="20" width="90" height="30" rx="5" fill="#9aa0a6"/><rect x="100" y="14" width="60" height="42" rx="8" fill="#2a2e33" stroke="#7efaff" stroke-width="3"/><path d="M160 35 C 175 35 180 10 195 20" stroke="#7efaff" stroke-width="5" fill="none"/><text x="40" y="44" font-size="22" font-family="monospace" font-weight="900" fill="#0b0c0e">3°</text></svg>
+      <div style="font:900 44px/1.1 var(--mono);color:#fff;margin-top:10px">AUGURI<br>INVIATI.</div>
+      <div style="font:700 24px/1.2 var(--mono);color:var(--ciano);margin-top:10px">al terzo tentativo</div>
+    </div>
+  </div>
+</div>
+
+<div class="anteprima stk" data-id="stk-09-karma">
+  <div class="s bordo">
+    <div style="width:400px;height:400px;border-radius:50%;background:#f4f1ea;border:12px solid var(--rosso);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-14deg);box-shadow:inset 0 0 0 6px #f4f1ea,inset 0 0 0 10px var(--rosso)">
+      <div style="font:900 34px/1 var(--mono);color:var(--rosso);letter-spacing:.1em">REGALO</div>
+      <div style="font:900 74px/1 var(--mono);color:var(--rosso);margin:10px 0">PAGATO</div>
+      <div style="font:800 26px/1.15 var(--mono);color:var(--rosso);text-align:center">in crediti<br>karmici</div>
+      <div style="font:700 18px/1 var(--mono);color:var(--rosso);margin-top:12px">karmiPay ✓</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+const id = decodeURIComponent(location.hash.slice(1));
+if (id) {
+  document.body.classList.add('solo');
+  const el = document.querySelector('.anteprima[data-id="'+id+'"]');
+  if (el) el.classList.add('attivo');
+}
+</script>
+</body>
+</html>

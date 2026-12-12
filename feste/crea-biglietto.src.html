@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea il tuo biglietto · Kostunbott</title>
+<meta name="description" content="Metti la tua foto nei biglietti di auguri Kostunbott, aggiungi i personaggi di Galactic Powder Ephemera e scarica gli sticker per WhatsApp.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;700;800;900&family=Noto+Sans+Mono:wght@500;600;700;900&family=Noto+Serif:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--nero:#0b0c0e;--titanio:#16191d;--linea:#2b3037;--bronzo:#c08a4d;--bronzo-chiaro:#e3b581;--crema:#ffe2b8;--ciano:#7efaff;--fucsia:#ff2e93;--testo:#ecebe8;--grigio:#9aa0a6;
+  --serif:"Noto Serif",Georgia,serif;--sans:"Noto Sans",system-ui,Arial,sans-serif;--mono:"Noto Sans Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--nero);color:var(--testo);font-family:var(--sans);line-height:1.5}
+header{text-align:center;padding:28px 16px 8px}
+.sopra{font:600 12px/1 var(--mono);letter-spacing:.3em;color:var(--bronzo);text-transform:uppercase}
+header h1{font:700 clamp(1.8rem,5vw,2.8rem)/1.1 var(--serif);color:var(--crema);margin:.3em 0 .2em}
+header p{color:var(--grigio);margin:0}
+nav.salti{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+nav.salti a{color:var(--bronzo-chiaro);font:700 13px var(--mono);letter-spacing:.1em;text-decoration:none;border:1px solid var(--linea);padding:8px 14px;border-radius:999px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;max-width:1140px;margin:20px auto 40px;padding:0 16px;align-items:start}
+canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 20px 60px #000;touch-action:none;cursor:grab;background:#111}
+canvas.trascina{cursor:grabbing}
+.suggerimento{font:500 13px/1.4 var(--mono);color:var(--grigio);text-align:center;margin-top:10px}
+.pannello{background:var(--titanio);border:1px solid var(--linea);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:20px}
+.pannello h2,.sticker h2{font:700 13px/1 var(--mono);letter-spacing:.2em;color:var(--bronzo);text-transform:uppercase;margin:0 0 10px}
+.scelte{display:flex;gap:8px;flex-wrap:wrap}
+.scelte button{flex:1 1 auto}
+.modelli{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modelli button{text-align:left;padding:10px 12px;line-height:1.25}
+.modelli button small{display:block;font:500 11px var(--mono);color:var(--grigio);letter-spacing:.06em;margin-top:3px}
+button,.btn{font:700 14px/1.1 var(--sans);letter-spacing:.04em;padding:12px 14px;border-radius:8px;border:1px solid var(--linea);background:#1f2328;color:var(--testo);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover{border-color:#4a515a}
+button[aria-pressed="true"]{border-color:var(--bronzo);color:var(--crema);box-shadow:inset 0 0 0 1px var(--bronzo);background:#241c14}
+.btn-foto{display:block;text-align:center;background:var(--bronzo);color:#140d06;border:0}
+.btn-scarica{background:var(--ciano);color:#000;border:0;font-size:16px;padding:16px;box-shadow:0 0 24px #7efaff55;width:100%}
+.btn-piccolo{padding:6px 10px;font-size:12px}
+label.campo{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--grigio)}
+input[type=text]{font:500 15px var(--sans);padding:10px 12px;border-radius:8px;border:1px solid var(--linea);background:#0f1114;color:var(--testo)}
+input[type=range]{width:100%;accent-color:var(--bronzo)}
+.riga{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--grigio)}
+.riga input[type=checkbox]{accent-color:var(--bronzo);width:18px;height:18px}
+.piccolo{font-size:12px;color:var(--grigio);margin:0}
+.galleria-el{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.galleria-el button{padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px/1.2 var(--sans);background:#121518}
+.galleria-el img{width:100%;height:78px;object-fit:contain}
+.galleria-el.deco{grid-template-columns:repeat(5,1fr)}
+.galleria-el.deco img{height:48px}
+#selezione{border:1px solid var(--bronzo);border-radius:10px;padding:14px;background:#1a1510;margin-top:12px}
+#selezione label.campo{margin-top:10px}
+.btn-elimina{background:#c8102e;color:#fff;border:0;padding:8px 12px;font-size:13px}
+#elenco-box{margin-top:12px;background:var(--titanio);border:1px solid var(--linea);border-radius:10px;padding:12px 14px}
+#elenco-box h2{font:700 12px/1 var(--mono);letter-spacing:.2em;color:var(--bronzo);text-transform:uppercase;margin:0 0 8px}
+#elenco{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#elenco li{display:flex;border:1px solid var(--linea);border-radius:999px;overflow:hidden}
+#elenco li.attivo{border-color:var(--ciano)}
+#elenco button{border:0;border-radius:0;padding:6px 10px;font-size:12px;background:#1f2328}
+#elenco button.x{background:#3a1218;color:#ff8a9a;padding:6px 10px}
+#selezione[hidden]{display:none}
+#selezione .scelte button{padding:8px 10px;font-size:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+section.sticker{max-width:1140px;margin:0 auto 50px;padding:0 16px}
+.sticker .intesta{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sticker h3{font:700 clamp(1.5rem,4vw,2.2rem)/1.1 var(--serif);color:var(--crema);margin:0}
+.griglia-stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.stk{background:repeating-conic-gradient(#1d2024 0 25%,#16191d 0 50%) 0 0/24px 24px;border:1px solid var(--linea);border-radius:12px;padding:12px;text-align:center}
+.stk img{width:100%;aspect-ratio:1;object-fit:contain}
+.stk p{font:600 13px/1.3 var(--sans);margin:6px 0 8px}
+.stk .scelte{justify-content:center}
+.come{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.come div{background:var(--titanio);border:1px solid var(--linea);border-radius:12px;padding:16px;font-size:14px;color:var(--grigio)}
+.come b{color:var(--testo)}
+footer{text-align:center;color:var(--grigio);font-size:13px;padding:0 16px 40px}
+footer a{color:var(--bronzo-chiaro)}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+@media (min-width:861px){.tela{position:sticky;top:16px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="sopra">Kostunbott · Buone feste 36535</p>
+  <h1>Crea il tuo biglietto</h1>
+  <p>Metti la tua foto, chiama qualche personaggio accanto a te, scarica e condividi.</p>
+  <nav class="salti"><a href="#crea">Biglietti</a><a href="#sticker">Sticker WhatsApp</a></nav>
+</header>
+
+<main id="crea">
+  <div class="tela">
+    <canvas id="tela" width="1080" height="1350" aria-label="Anteprima del biglietto"></canvas>
+    <p class="suggerimento">Trascina la foto per spostarla · tocca un personaggio per spostarlo · la ✕ rossa lo toglie</p>
+    <div id="selezione" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="sel-nome" style="margin:0">Elemento</h2><button type="button" id="sVia2" class="btn-elimina">✕ Togli</button></div>
+      <label class="campo">Grandezza<input type="range" id="sGrand" min="0.05" max="3" step="0.01"></label>
+      <label class="campo">Inclinazione<input type="range" id="sRot" min="-180" max="180" step="1"></label>
+      <label class="riga" style="margin:6px 0 10px"><input type="checkbox" id="sDentro"> Dentro la foto (tagliato dalla cornice)</label>
+      <div class="scelte">
+        <button type="button" id="sFlip">Specchia</button>
+        <button type="button" id="sSu">Avanti</button>
+        <button type="button" id="sGiu">Indietro</button>
+        <button type="button" id="sVia">Elimina</button>
+      </div>
+    </div>
+    <div id="elenco-box" hidden>
+      <h2>Nel biglietto</h2>
+      <ul id="elenco"></ul>
+    </div>
+  </div>
+  <div class="pannello">
+    <div>
+      <h2>1 · Modello</h2>
+      <div class="modelli" role="group" aria-label="Modello" id="modelli"></div>
+    </div>
+    <div>
+      <h2>2 · Formato</h2>
+      <div class="scelte" role="group" aria-label="Formato">
+        <button type="button" data-formato="post" aria-pressed="true">Post 4:5</button>
+        <button type="button" data-formato="storia" aria-pressed="false">Storia 9:16</button>
+      </div>
+    </div>
+    <div>
+      <h2>3 · La tua foto</h2>
+      <label class="btn btn-foto" for="file">Scegli una foto</label>
+      <input class="sr-only" type="file" id="file" accept="image/*">
+      <label class="campo" style="margin-top:12px">Zoom della foto<input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
+      <p class="piccolo" style="margin-top:8px">La foto resta sul tuo dispositivo: non viene caricata da nessuna parte. <button type="button" id="hector" class="btn-piccolo">Usa Hector</button></p>
+    </div>
+    <div>
+      <h2>4 · Personaggi accanto a te</h2>
+      <div class="galleria-el" id="personaggi"></div>
+    </div>
+    <div>
+      <h2>5 · Decorazioni</h2>
+      <div class="galleria-el deco" id="decorazioni"></div>
+    </div>
+    <div>
+      <h2>6 · Firma</h2>
+      <label class="campo">Auguri da…<input type="text" id="firma" maxlength="40" placeholder="Il tuo nome"></label>
+    </div>
+    <div>
+      <button type="button" class="btn-scarica" id="scarica">Scarica il biglietto</button>
+      <button type="button" id="condividi" style="width:100%;margin-top:8px" hidden>Condividi…</button>
+      <p class="piccolo" style="margin-top:10px">Pubblicalo con <b>#Kostunbott</b> e tagga la pagina: i più disappuntati finiscono nelle nostre storie.</p>
+    </div>
+  </div>
+</main>
+
+<section class="sticker" id="sticker" aria-labelledby="t-stk">
+  <div class="intesta">
+    <div><h2>Sticker WhatsApp</h2><h3 id="t-stk">Auguri in crediti karmici</h3></div>
+    <div class="scelte">
+      <button type="button" class="btn-scarica" id="zip" style="width:auto">Scarica tutti (.zip)</button>
+      <button type="button" id="condividi-stk" hidden>Condividi tutti…</button>
+    </div>
+  </div>
+  <div class="griglia-stk" id="griglia-stk"></div>
+  <div class="come">
+    <div><b>Da computer (WhatsApp Web o Desktop).</b> Scarica il PNG, apri una chat, icona emoji → Sticker → <b>Crea</b>, scegli il file. Diventa subito uno sticker: chi lo riceve lo salva tra i preferiti.</div>
+    <div><b>Da telefono, al volo.</b> Tocca <b>Condividi</b> sotto uno sticker e scegli WhatsApp. Su alcuni telefoni arriva come immagine: in quel caso usa il metodo del pacchetto.</div>
+    <div><b>Pacchetto completo.</b> Scarica lo .zip, apri un'app per sticker (per esempio <i>Sticker Maker</i>), crea il pacchetto «Kostunbott Feste», importa i file WebP e l'icona <code>tray_96x96.png</code>, poi «Aggiungi a WhatsApp».</div>
+  </div>
+</section>
+
+<footer>Kostunbott è il marchio di Hector Starborne, protagonista di <i>Galactic Powder Ephemera</i> di Angelo Raffaele Vita. Il libro è su <a href="https://kostunbott.com">kostunbott.com</a>. Sito di finzione: nessun dato viene raccolto.</footer>
+
+<script>
+const IMG = "__IMMAGINI__";
+const HAT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240"><defs><pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#d8d2c6"/><circle cx="11" cy="10" r="2.5" fill="#d8d2c6"/></pattern></defs><path d="M40 190 C 60 110 110 40 190 30 C 240 25 275 60 268 120 C 262 150 250 160 238 168 C 245 120 228 85 200 90 C 165 98 160 160 170 200 Z" fill="#c8102e"/><path d="M200 90 C 228 85 245 120 238 168 C 250 160 262 150 268 120 C 262 140 250 148 240 150 C 238 118 225 95 200 90 Z" fill="#8f0b20"/><path d="M60 165 C 110 150 170 155 200 175" stroke="#ffffff22" stroke-width="10" fill="none"/><rect x="22" y="172" width="196" height="54" rx="27" fill="#f4f1ea"/><rect x="22" y="172" width="196" height="54" rx="27" fill="url(#p)" opacity=".5"/><circle cx="244" cy="180" r="30" fill="#f4f1ea"/><circle cx="236" cy="172" r="10" fill="#fff"/></svg>`;
+
+const PERSONAGGI = [
+  {k:'hector-intero', nome:'Hector'},
+  {k:'sheila', nome:'Sheila Mornin'},
+  {k:'sheila-libro', nome:'Sheila col libro', alto:.8},
+  {k:'cynthia', nome:'Cynthia', alto:.85},
+  {k:'joyl', nome:'Joyl Cond-Horr'},
+  {k:'kenla', nome:'Kenla Quilah', alto:.8},
+  {k:'hal-seldon', nome:'Hal Seldon'},
+  {k:'ripley-foster', nome:'Ripley Foster'},
+  {k:'asimov-kress', nome:'Asimov Kress'},
+  {k:'nikola-galilei', nome:'Nikola Galilei', alto:.8},
+  {k:'vespera-valmont', nome:'Vespera Valmont', alto:.85},
+  {k:'krell', nome:'Krell', alto:.85},
+  {k:'penjoken', nome:'PenJokEn'},
+  {k:'hector-cavi', nome:'Hector nei cavi', alto:.62},
+];
+const STICKER = [
+  {k:'01-logo-natale', nome:'Logo con cappello'},
+  {k:'02-azghebepnai', nome:'AZGHEBEPNAI!'},
+  {k:'03-nosce', nome:'Nosce te ipsum, baby!'},
+  {k:'04-error404', nome:'ERROR 404 Regalo not found'},
+  {k:'05-buon-36536', nome:'Buon 36536'},
+  {k:'06-fallo', nome:'Se non lo sai, FALLO!'},
+  {k:'07-hector-babbo', nome:'Ho-ho… no.'},
+  {k:'08-terzo-tentativo', nome:'Auguri inviati al terzo tentativo'},
+  {k:'09-karma', nome:'Regalo pagato in crediti karmici'},
+];
+
+const W = 1080, FORMATI = {post:1350, storia:1920};
+const cv = document.getElementById('tela'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+const carica = src => new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src=src; });
+const R = {};   // immagini caricate
+
+const stato = {modello:'natale', formato:'post', foto:null, fx:0, fy:0, zoom:1, livelli:[], sel:null};
+
+/* ---------- utilità di disegno ---------- */
+function tondo(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function oro(y0,y1){ const g=ctx.createLinearGradient(0,y0,0,y1); g.addColorStop(0,'#fff3dc'); g.addColorStop(.45,'#e3b581'); g.addColorStop(1,'#a8733c'); return g; }
+function testo(t,x,y,font,col,o={}){
+  ctx.save(); ctx.font=font; ctx.fillStyle=col; ctx.textAlign=o.align||'center'; ctx.textBaseline='alphabetic';
+  if (o.spazio) ctx.letterSpacing=o.spazio;
+  if (o.ombra){ ctx.shadowColor=o.ombra; ctx.shadowBlur=o.blur||30; }
+  if (o.max){ const m=ctx.measureText(t).width; if (m>o.max){ const px=parseFloat(font.match(/(\d+)px/)[1]); ctx.font=font.replace(/\d+px/, Math.floor(px*o.max/m)+'px'); } }
+  ctx.fillText(t,x,y); const w=ctx.measureText(t).width; ctx.restore(); return w;
+}
+function righe(t,font,max){ ctx.save(); ctx.font=font; const out=[]; let r='';
+  for (const p of t.split(' ')){ const prova=r?r+' '+p:p; if (ctx.measureText(prova).width>max && r){ out.push(r); r=p; } else r=prova; }
+  if (r) out.push(r); ctx.restore(); return out; }
+const F = {
+  sopra:'600 26px "Noto Sans Mono", monospace',
+  serif:(px)=>`700 ${px}px "Noto Serif", Georgia, serif`,
+  corsivo:(px)=>`italic 600 ${px}px "Noto Serif", Georgia, serif`,
+  sans:(px,p=500)=>`${p} ${px}px "Noto Sans", sans-serif`,
+  mono:(px,p=600)=>`${p} ${px}px "Noto Sans Mono", monospace`,
+};
+function titoloOro(t,x,y,px,o={}){ return testo(t,x,y,F.serif(px),oro(y-px,y),{ombra:'rgba(192,138,77,.55)',blur:40,max:o.max||940,align:o.align}); }
+
+function fondo(H, tema){
+  const col = {natale:'#1b2a33', capodanno:'#2b1830', libro:'#2a1d12', tasche:'#20170f', propositi:'#1a1522'}[tema];
+  const g = ctx.createRadialGradient(W/2,H*.32,40,W/2,H*.32,H*.75); g.addColorStop(0,col); g.addColorStop(1,'#0b0c0e');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for (let i=0;i<140;i++){ ctx.fillStyle=`rgba(255,255,255,${.25+r()*.5})`; ctx.beginPath(); ctx.arc(r()*W,r()*H,1+r()*2.2,0,7); ctx.fill(); }
+  if (tema==='capodanno') fuochi(H);
+  const v=ctx.createRadialGradient(W/2,H*.4,H*.3,W/2,H*.4,H*.85); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.8)'); ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(192,138,77,.55)'; ctx.lineWidth=2; tondo(28,28,W-56,H-56,18); ctx.stroke();
+  ctx.strokeStyle='rgba(192,138,77,.25)'; ctx.lineWidth=1; tondo(36,36,W-72,H-72,12); ctx.stroke();
+}
+function fuochi(H){
+  const f=(x,y,sc,col)=>{ ctx.save(); ctx.translate(x,y); ctx.scale(sc,sc); ctx.strokeStyle=col; ctx.lineWidth=5; ctx.lineCap='round';
+    for (let k=0;k<8;k++){ ctx.rotate(Math.PI/4); ctx.beginPath(); ctx.moveTo(0,40); ctx.lineTo(0,110); ctx.stroke(); } ctx.restore(); };
+  f(150,250,.8,'rgba(255,46,147,.7)'); f(930,230,.7,'rgba(126,250,255,.55)'); f(960,110,.3,'rgba(227,181,129,.7)'); f(110,H*.45,.35,'rgba(227,181,129,.6)');
+}
+function piede(H, y, conLibro=true){
+  ctx.drawImage(R.logo, 70, y, 96, 96*R.logo.height/R.logo.width);
+  testo('KOSTUNBOTT', 192, y+52, F.sans(40,900), '#ecebe8', {align:'left', spazio:'7px'});
+  const claim = {natale:'INDOSSA IL DISAPPUNTO', tasche:'INDOSSA IL DISAPPUNTO', capodanno:'BUON ANNO, TERRAX', propositi:'BUON ANNO, TERRAX', libro:'BUONE FESTE DA TERRAX'}[stato.modello];
+  testo(claim, 192, y+88, F.mono(22,500), '#e3b581', {align:'left', spazio:'3px'});
+  if (!conLibro) return;
+  const cw=118, ch=cw*R.copertina.height/R.copertina.width, cx=W-70-cw, cy=y-40;
+  ctx.save(); ctx.translate(cx+cw/2,cy+ch/2); ctx.rotate(3*Math.PI/180); ctx.shadowColor='#000'; ctx.shadowBlur=30; ctx.shadowOffsetY=10;
+  ctx.drawImage(R.copertina,-cw/2,-ch/2,cw,ch); ctx.restore();
+  const tx=cx-22;
+  testo('GALACTIC POWDER', tx, y+10, F.sans(22,800), '#ffe2b8', {align:'right', spazio:'1px'});
+  testo('EPHEMERA', tx, y+36, F.sans(22,800), '#ffe2b8', {align:'right', spazio:'1px'});
+  testo('il romanzo di Hector', tx, y+64, F.sans(20), '#9aa0a6', {align:'right'});
+  testo('SU KOSTUNBOTT.COM', tx, y+92, F.mono(19,700), '#7efaff', {align:'right', spazio:'2px'});
+}
+function pillola(t,cx,cy,font,o={}){
+  ctx.save(); ctx.font=font; ctx.letterSpacing=o.spazio||'3px'; const w=ctx.measureText(t).width+56, h=o.h||60;
+  ctx.shadowColor='rgba(126,250,255,.6)'; ctx.shadowBlur=26; ctx.fillStyle=o.fondo||'#7efaff'; tondo(cx-w/2,cy-h/2,w,h,8); ctx.fill(); ctx.restore();
+  testo(t,cx,cy+h*.17,font,o.col||'#000',{spazio:o.spazio||'3px'});
+}
+
+/* ---------- foto dell'utente ---------- */
+function disegnaFoto(c){
+  const r = c.stile==='polaroid' ? 2 : 14;
+  if (c.stile!=='polaroid'){ ctx.save(); ctx.shadowColor='rgba(0,0,0,.9)'; ctx.shadowBlur=70; ctx.shadowOffsetY=25; tondo(c.x,c.y,c.w,c.h,r); ctx.fillStyle='#101317'; ctx.fill(); ctx.restore(); }
+  ctx.save(); tondo(c.x,c.y,c.w,c.h,r); ctx.clip();
+  const img=stato.foto;
+  if (img){
+    const base=Math.max(c.w/img.width,c.h/img.height)*stato.zoom, w=img.width*base, h=img.height*base;
+    // fx,fy sono frazioni della cornice: la foto segue la cornice se cambia modello
+    const mx=(w-c.w)/2/c.w, my=(h-c.h)/2/c.h;
+    stato.fx=Math.min(mx,Math.max(-mx,stato.fx)); stato.fy=Math.min(my,Math.max(-my,stato.fy));
+    ctx.drawImage(img, c.x+(c.w-w)/2+stato.fx*c.w, c.y+(c.h-h)/2+stato.fy*c.h, w, h);
+  } else {
+    ctx.fillStyle='#14181c'; ctx.fillRect(c.x,c.y,c.w,c.h);
+    const m=Math.min(30,c.w*.06); ctx.setLineDash([18,14]); ctx.strokeStyle='rgba(227,181,129,.6)'; ctx.lineWidth=4; tondo(c.x+m,c.y+m,c.w-2*m,c.h-2*m,10); ctx.stroke(); ctx.setLineDash([]);
+    const px=Math.min(52, c.w/11);
+    testo('LA TUA FOTO QUI', c.x+c.w/2, c.y+c.h/2, F.mono(px,900), '#e3b581', {spazio:'3px', max:c.w-2*m-20});
+    testo('tocca «Scegli una foto»', c.x+c.w/2, c.y+c.h/2+px*1.1, F.sans(Math.round(px*.55)), '#9aa0a6', {max:c.w-2*m-20});
+  }
+  ctx.restore();
+  if (c.stile!=='polaroid'){ ctx.save(); ctx.strokeStyle='rgba(192,138,77,.5)'; ctx.lineWidth=2; tondo(c.x,c.y,c.w,c.h,r); ctx.stroke(); ctx.restore(); }
+}
+
+/* ---------- livelli: personaggi, cappelli, sticker ---------- */
+// x,y: centro in frazioni della cornice; s: larghezza in frazioni della larghezza della cornice
+function misura(l,c){ const w=l.s*c.w, h=w*l.img.height/l.img.width; return {cx:c.x+l.x*c.w, cy:c.y+l.y*c.h, w, h}; }
+function disegnaLivello(l,c){
+  const m=misura(l,c);
+  ctx.save(); ctx.translate(m.cx,m.cy); ctx.rotate(l.r*Math.PI/180); if (l.flip) ctx.scale(-1,1);
+  if (l.ombra!==false){ ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=18; ctx.shadowOffsetY=8; }
+  ctx.drawImage(l.img,-m.w/2,-m.h/2,m.w,m.h); ctx.restore();
+}
+function colpito(l,c,p){
+  const m=misura(l,c), a=-l.r*Math.PI/180, dx=p.x-m.cx, dy=p.y-m.cy;
+  const lx=dx*Math.cos(a)-dy*Math.sin(a), ly=dx*Math.sin(a)+dy*Math.cos(a);
+  return Math.abs(lx)<m.w/2 && Math.abs(ly)<m.h/2;
+}
+function riquadroSel(l,c){
+  const m=misura(l,c); ctx.save(); ctx.translate(m.cx,m.cy); ctx.rotate(l.r*Math.PI/180);
+  ctx.setLineDash([12,8]); ctx.lineWidth=3; ctx.strokeStyle='#7efaff'; ctx.strokeRect(-m.w/2-6,-m.h/2-6,m.w+12,m.h+12); ctx.restore();
+  // pulsante ✕ rosso nell'angolo in alto a destra (resta dentro la tela)
+  const a=l.r*Math.PI/180, lx=m.w/2+6, ly=-m.h/2-6;
+  let x=m.cx+lx*Math.cos(a)-ly*Math.sin(a), y=m.cy+lx*Math.sin(a)+ly*Math.cos(a);
+  const rr=34; x=Math.min(W-rr-6,Math.max(rr+6,x)); y=Math.min(cv.height-rr-6,Math.max(rr+6,y));
+  stato.xBtn={x,y,r:rr+8};
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=12; ctx.fillStyle='#c8102e'; ctx.beginPath(); ctx.arc(x,y,rr,0,7); ctx.fill();
+  ctx.shadowColor='transparent'; ctx.strokeStyle='#fff'; ctx.lineWidth=7; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x-12,y-12); ctx.lineTo(x+12,y+12); ctx.moveTo(x+12,y-12); ctx.lineTo(x-12,y+12); ctx.stroke(); ctx.restore();
+}
+function aggiungi(img, nome, o={}){
+  const c=cornice();
+  const l={img, nome, x:o.x??.5, y:o.y??.5, s:o.s??.4, r:o.r??0, flip:false, dentro:o.dentro??false};
+  stato.livelli.push(l); seleziona(l); disegna();
+}
+function aggiungiCappello(o={}){ aggiungi(R.cappello,'Cappello',{x:.5,y:.08,s:.486,r:-8,...o}); }
+
+/* ---------- modelli ---------- */
+const MODELLI = {
+  natale: {
+    nome:'Buon Natale', nota:'Natale · foto e cappello', tema:'natale',
+    cornice:g=> g.storia ? {x:140,y:520,w:800,h:900} : {x:190,y:345,w:700,h:600},
+    prima(g){ testo('KOSTUNBOTT AUGURA', W/2, g.storia?200:95, F.sopra, '#c08a4d', {spazio:'8px'});
+              titoloOro('Buon Natale', W/2, g.storia?330:215, g.storia?120:100); },
+    dopo(g,c,firma){ const y=c.y+c.h+(g.storia?110:85);
+      testo('…con espressione immutabile.', W/2, y, F.corsivo(58), '#ffe2b8', {max:920});
+      if (firma) testo('Auguri da '+firma, W/2, y+66, F.sans(34,700), '#e3b581', {max:900});
+      else { testo('Dal campione del Torneo Mondiale di Disappunto:', W/2, y+56, F.sans(25), '#9aa0a6');
+             testo('72 ore di serenità ininterrotta a tutta Terrax.', W/2, y+92, F.sans(25), '#9aa0a6'); } }
+  },
+  tasche: {
+    nome:'Il regalo è nelle tasche', nota:'Natale · guida ai regali', tema:'tasche',
+    cornice:g=> g.storia ? {x:240,y:610,w:600,h:860} : {x:250,y:350,w:580,h:680},
+    prima(g){ const s=g.storia;
+      testo('GUIDA AI REGALI · 36535', W/2, s?200:95, F.sopra, '#9aa0a6', {spazio:'8px'});
+      titoloOro('Il regalo', W/2, s?330:195, s?112:84); titoloOro('è nelle tasche.', W/2, s?450:285, s?112:84);
+      if (s) testo('Innumerevoli e insondabili. Qualcosa ci sarà.', W/2, 535, F.sans(32), '#9aa0a6'); },
+    dopo(g,c,firma){
+      const tag=(x,y,rot,t,sub)=>{ ctx.save(); ctx.translate(x,y); ctx.rotate(rot*Math.PI/180);
+        ctx.shadowColor='rgba(0,0,0,.7)'; ctx.shadowBlur=20; ctx.shadowOffsetY=8; ctx.fillStyle='#ffe2b8'; tondo(0,0,310,88,10); ctx.fill(); ctx.shadowColor='transparent';
+        ctx.fillStyle='#0b0c0e'; ctx.beginPath(); ctx.arc(24,44,8,0,7); ctx.fill(); ctx.strokeStyle='#c08a4d'; ctx.lineWidth=3; ctx.stroke();
+        testo(t,46,38,F.mono(26,700),'#2a1a10',{align:'left'}); testo(sub,46,68,F.mono(19,500),'#7a5230',{align:'left',max:250}); ctx.restore(); };
+      tag(c.x-185, c.y+c.h*.18, -6, 'Tasca 3', 'un pendolo. forse.');
+      tag(c.x+c.w-120, c.y+c.h*.48, 5, 'Tasca 47', 'cavetto USB, verso sbagliato');
+      tag(c.x-195, c.y+c.h*.76, -3, 'Tasca ∞', 'non aprire prima del 25');
+      if (firma) testo('Auguri da '+firma, W/2, c.y+c.h+(g.storia?80:62), F.sans(34,700), '#e3b581', {max:900}); }
+  },
+  capodanno: {
+    nome:'Buon 36536', nota:'Capodanno · AZGHEBEPNAI!', tema:'capodanno',
+    cornice:g=> g.storia ? {x:140,y:480,w:800,h:900} : {x:190,y:330,w:700,h:580},
+    prima(g){ const s=g.storia;
+      testo('KOSTUNBOTT AUGURA', W/2, s?190:82, F.sopra, '#c08a4d', {spazio:'8px'});
+      const yv=s?270:142, w=testo('36535', W/2, yv, F.mono(s?56:44,700), '#5d636b');
+      ctx.fillStyle='#ff2e93'; ctx.fillRect(W/2-w/2-8, yv-(s?20:16), w+16, s?7:6);
+      titoloOro('Buon 36536', W/2, s?395:248, s?120:100); },
+    dopo(g,c,firma){ const y=c.y+c.h+(g.storia?110:85);
+      testo('A mezzanotte, giubbotto in mano, tutti insieme:', W/2, y-14, F.sans(28), '#ecebe8', {max:900});
+      testo('AZGHEBEPNAI!', W/2, y+56, F.mono(64,900), '#ff2e93', {ombra:'rgba(255,46,147,.6)', blur:24, spazio:'4px'});
+      testo(firma?'Auguri da '+firma:'*pop* idraulico garantito.', W/2, y+100, firma?F.sans(30,700):F.mono(22,500), firma?'#e3b581':'#9aa0a6', {max:900}); }
+  },
+  propositi: {
+    nome:'Propositi 36536', nota:'Capodanno · modulo Z-99Z', tema:'propositi',
+    modulo:g=> g.storia ? {x:70,y:510,w:940,h:1100} : {x:70,y:320,w:940,h:810},
+    cornice(g){ const m=this.modulo(g); return {x:m.x+m.w-325, y:m.y+120, w:260, h:260, stile:'polaroid'}; },
+    prima(g,c){ const s=g.storia, m=this.modulo(g);
+      testo('MODULO Z-99Z · PROPOSITI', 90, s?200:95, F.sopra, '#c08a4d', {align:'left', spazio:'8px'});
+      titoloOro('Nel 36536', 86, s?320:185, s?116:84, {align:'left'}); titoloOro('prometto di…', 86, s?440:272, s?116:84, {align:'left'});
+      // modulo
+      ctx.save(); ctx.shadowColor='rgba(0,0,0,.8)'; ctx.shadowBlur=60; ctx.shadowOffsetY=24; ctx.fillStyle='#ecebe8'; tondo(m.x,m.y,m.w,m.h,10); ctx.fill(); ctx.restore();
+      testo('OMNI-UFFICIO PROPOSITI', m.x+44, m.y+56, F.mono(21,700), '#6b5a48', {align:'left', spazio:'3px'});
+      testo('PRATICA Nº 36536', m.x+m.w-44, m.y+56, F.mono(21,700), '#6b5a48', {align:'right', spazio:'3px'});
+      ctx.fillStyle='#14161a'; ctx.fillRect(m.x+44, m.y+74, m.w-88, 3);
+      // polaroid
+      ctx.save(); ctx.translate(c.x+c.w/2, c.y+c.h/2); ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=18; ctx.shadowOffsetY=6;
+      ctx.fillStyle='#fff'; ctx.fillRect(-c.w/2-16, -c.h/2-16, c.w+32, c.h+82); ctx.restore();
+      testo('IL RICHIEDENTE', c.x+c.w/2, c.y+c.h+44, F.mono(20,700), '#6b6f75', {spazio:'3px'});
+      ctx.save(); ctx.translate(c.x+c.w/2, c.y-18); ctx.rotate(-4*Math.PI/180); ctx.fillStyle='rgba(227,181,129,.75)'; ctx.fillRect(-70,-16,140,32); ctx.restore();
+      // voci
+      const voci=[['Conoscere me stesso.','Nosce te ipsum, baby!'],['Inserire il cavetto USB al primo tentativo.','La fisica quantistica non è d\'accordo.'],
+        ['Leggere l\'EULA fino in fondo.','36.535 pagine. Sala di Lettura Volontaria.'],['Smettere di dire «Se non lo sai, FALLO!»','Sono un tecnico. Non posso.'],
+        ['Leggere Galactic Powder Ephemera.','Questo è facile. È su kostunbott.com.',true]];
+      const col=m.w-88-330-40, fz=s?36:30, fs=s?23:20, passo=s?40:20; let y=m.y+130;
+      for (const [t,sub,fatto] of voci){
+        const r=righe(t,F.sans(fz,700),col-80), rs=righe(sub,F.mono(fs,500),col-80);
+        ctx.strokeStyle='#14161a'; ctx.lineWidth=4; tondo(m.x+44, y-fz*.85, 46, 46, 6); ctx.stroke();
+        if (fatto) testo('✓', m.x+70, y+14, F.sans(66,900), '#c8102e');
+        let yy=y; for (const l of r){ testo(l, m.x+116, yy, F.sans(fz,700), fatto?'#c8102e':'#14161a', {align:'left'}); yy+=fz*1.2; }
+        for (const l of rs){ testo(l, m.x+116, yy, F.mono(fs,500), fatto?'#a33':'#6b6f75', {align:'left'}); yy+=fs*1.3; }
+        y=yy+passo; ctx.strokeStyle='#9aa0a6'; ctx.lineWidth=1; ctx.setLineDash([6,6]); ctx.beginPath(); ctx.moveTo(m.x+44,y-passo*.5-fz*.4); ctx.lineTo(m.x+44+col,y-passo*.5-fz*.4); ctx.stroke(); ctx.setLineDash([]);
+        y+=fz*.6;
+      }
+      this._fineVoci = y; },
+    dopo(g,c,firma){ const m=this.modulo(g), x=c.x+c.w/2;
+      const yf=c.y+c.h+(g.storia?190:150);
+      testo('FIRMA', x, yf-50, F.mono(18,700), '#6b6f75', {spazio:'3px'});
+      if (firma) testo(firma, x, yf, F.corsivo(40), '#1b2a6b', {max:300});
+      ctx.fillStyle='#14161a'; ctx.fillRect(x-150, yf+14, 300, 2);
+      ctx.save(); ctx.translate(m.x+m.w-200, m.y+m.h-110); ctx.rotate(-12*Math.PI/180);
+      ctx.strokeStyle='#c8102e'; ctx.lineWidth=6; tondo(-150,-55,300,110,10); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.translate(m.x+m.w-200, m.y+m.h-110); ctx.rotate(-12*Math.PI/180);
+      testo('APPROVATO', 0, -2, F.mono(38,900), '#c8102e', {spazio:'4px'}); testo('IN CREDITI KARMICI', 0, 32, F.mono(19,800), '#c8102e', {spazio:'2px'}); ctx.restore(); },
+    conLibro:false
+  },
+  libro: {
+    nome:'Sotto l\'albero', nota:'Io e il mio regalo', tema:'libro',
+    cornice:g=> g.storia ? {x:110,y:500,w:680,h:900} : {x:90,y:330,w:560,h:700},
+    prima(g){ const s=g.storia;
+      testo('SOTTO L\'ALBERO', W/2, s?200:95, F.sopra, '#9aa0a6', {spazio:'8px'});
+      titoloOro('Io, il mio disappunto', W/2, s?320:192, s?96:74); titoloOro('e il mio regalo.', W/2, s?425:272, s?96:74); },
+    dopo(g,c,firma){ const s=g.storia, cw=s?370:380, ch=cw*R.copertina.height/R.copertina.width;
+      const x=s?620:600, y=s?960:440;
+      ctx.save(); ctx.translate(x+cw/2,y+ch/2); ctx.rotate(5*Math.PI/180); ctx.shadowColor='#000'; ctx.shadowBlur=60; ctx.shadowOffsetY=24;
+      ctx.drawImage(R.copertina,-cw/2,-ch/2,cw,ch); ctx.restore();
+      pillola('SU KOSTUNBOTT.COM', x+cw/2, y+ch+70, F.mono(24,700));
+      if (firma) testo('— '+firma, c.x, c.y+c.h+64, F.corsivo(40), '#ffe2b8', {align:'left', max:s?480:480});
+      else testo('Il KK1 non si vende: si vince.', c.x, c.y+c.h+60, F.sans(26), '#9aa0a6', {align:'left', max:480}); },
+    conLibro:false
+  },
+};
+
+function geo(){ const H=FORMATI[stato.formato]; return {H, storia:stato.formato==='storia', piedeY:H-(stato.formato==='storia'?250:190)}; }
+function cornice(){ return MODELLI[stato.modello].cornice(geo()); }
+
+function disegna(perExport=false){
+  const g=geo(), M=MODELLI[stato.modello], c=M.cornice(g), firma=$('firma').value.trim();
+  if (cv.height!==g.H) cv.height=g.H;
+  fondo(g.H, M.tema);
+  M.prima(g,c,firma);
+  disegnaFoto(c);
+  // livelli "dentro la foto", tagliati dalla cornice
+  ctx.save(); tondo(c.x,c.y,c.w,c.h,c.stile==='polaroid'?2:14); ctx.clip();
+  for (const l of stato.livelli) if (l.dentro) disegnaLivello(l,c);
+  ctx.restore();
+  M.dopo(g,c,firma);
+  piede(g.H, g.piedeY, M.conLibro!==false);
+  for (const l of stato.livelli) if (!l.dentro) disegnaLivello(l,c);
+  if (!perExport && stato.sel) riquadroSel(stato.sel,c);
+}
+
+/* ---------- selezione ---------- */
+function togli(l){ stato.livelli=stato.livelli.filter(x=>x!==l); if (stato.sel===l) seleziona(null); else aggiornaElenco(); disegna(); }
+function aggiornaElenco(){
+  const ul=$('elenco'); ul.innerHTML=''; $('elenco-box').hidden=!stato.livelli.length;
+  stato.livelli.forEach(l=>{ const li=document.createElement('li'); if (l===stato.sel) li.className='attivo';
+    const b=document.createElement('button'); b.type='button'; b.textContent=l.nome; b.onclick=()=>{ seleziona(l); disegna(); };
+    const x=document.createElement('button'); x.type='button'; x.className='x'; x.textContent='✕'; x.setAttribute('aria-label','Togli '+l.nome); x.onclick=()=>togli(l);
+    li.append(b,x); ul.appendChild(li); });
+}
+function seleziona(l){
+  stato.sel=l; stato.xBtn=null; $('selezione').hidden=!l; aggiornaElenco();
+  if (!l) return;
+  $('sel-nome').textContent=l.nome; $('sGrand').value=l.s; $('sRot').value=l.r; $('sDentro').checked=l.dentro;
+}
+$('sGrand').oninput=e=>{ if(stato.sel){ stato.sel.s=+e.target.value; disegna(); } };
+$('sRot').oninput=e=>{ if(stato.sel){ stato.sel.r=+e.target.value; disegna(); } };
+$('sDentro').onchange=e=>{ if(stato.sel){ stato.sel.dentro=e.target.checked; disegna(); } };
+$('sFlip').onclick=()=>{ if(stato.sel){ stato.sel.flip=!stato.sel.flip; disegna(); } };
+const sposta=d=>{ const L=stato.livelli, i=L.indexOf(stato.sel), j=i+d; if (i<0||j<0||j>=L.length) return; [L[i],L[j]]=[L[j],L[i]]; disegna(); };
+$('sSu').onclick=()=>sposta(1); $('sGiu').onclick=()=>sposta(-1);
+$('sVia').onclick=()=>{ if (stato.sel) togli(stato.sel); }; $('sVia2').onclick=()=>{ if (stato.sel) togli(stato.sel); };
+document.addEventListener('keydown',e=>{ if ((e.key==='Delete'||e.key==='Backspace') && stato.sel && document.activeElement.tagName!=='INPUT'){ e.preventDefault(); $('sVia').click(); } });
+
+/* ---------- trascinamento ---------- */
+let presa=null;
+function punto(e){ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*cv.height/r.height}; }
+cv.addEventListener('pointerdown',e=>{
+  const p=punto(e), c=cornice();
+  if (stato.sel && stato.xBtn && Math.hypot(p.x-stato.xBtn.x,p.y-stato.xBtn.y)<stato.xBtn.r){ togli(stato.sel); return; }
+  const l=[...stato.livelli].reverse().find(l=>colpito(l,c,p));
+  if (l){ seleziona(l); presa={tipo:'livello', l, p, ox:l.x, oy:l.y}; }
+  else { seleziona(null);
+    if (p.x>c.x && p.x<c.x+c.w && p.y>c.y && p.y<c.y+c.h && stato.foto) presa={tipo:'foto', p, ox:stato.fx, oy:stato.fy}; }
+  if (presa){ cv.setPointerCapture(e.pointerId); cv.classList.add('trascina'); }
+  disegna();
+});
+cv.addEventListener('pointermove',e=>{
+  if (!presa) return; const p=punto(e), c=cornice(), dx=(p.x-presa.p.x)/c.w, dy=(p.y-presa.p.y)/c.h;
+  if (presa.tipo==='livello'){ presa.l.x=presa.ox+dx; presa.l.y=presa.oy+dy; } else { stato.fx=presa.ox+dx; stato.fy=presa.oy+dy; }
+  disegna();
+});
+const lascia=()=>{ presa=null; cv.classList.remove('trascina'); };
+cv.addEventListener('pointerup',lascia); cv.addEventListener('pointercancel',lascia);
+cv.addEventListener('wheel',e=>{
+  e.preventDefault(); const k=e.deltaY<0?1.05:.95;
+  if (stato.sel){ stato.sel.s=Math.min(3,Math.max(.05,stato.sel.s*k)); $('sGrand').value=stato.sel.s; }
+  else if (stato.foto){ stato.zoom=Math.min(4,Math.max(1,stato.zoom*k)); $('zoom').value=stato.zoom; }
+  disegna();
+},{passive:false});
+
+/* ---------- pannello ---------- */
+function costruisciPannello(){
+  const box=$('modelli');
+  for (const [k,M] of Object.entries(MODELLI)){
+    const b=document.createElement('button'); b.type='button'; b.dataset.modello=k; b.setAttribute('aria-pressed', k===stato.modello);
+    b.innerHTML=`${M.nome}<small>${M.nota}</small>`;
+    b.onclick=()=>{ stato.modello=k; box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); disegna(); };
+    box.appendChild(b);
+  }
+  for (const P of PERSONAGGI){
+    const b=document.createElement('button'); b.type='button'; b.innerHTML=`<img src="${IMG['p-'+P.k]}" alt="">${P.nome}`;
+    b.onclick=()=>{ const c=cornice(), img=R['p-'+P.k], alto=P.alto||.95;
+      const s=alto*c.h*(img.width/img.height)/c.w;
+      aggiungi(img, P.nome, {x:.74, y:1-alto/2, s, dentro:true}); };
+    $('personaggi').appendChild(b);
+  }
+  const deco=[{k:'cappello', nome:'Cappello', src:R.cappello.src}, ...STICKER.map(S=>({k:S.k, nome:S.nome, src:IMG['s-'+S.k]}))];
+  for (const D of deco){
+    const b=document.createElement('button'); b.type='button'; b.title=D.nome; b.setAttribute('aria-label','Aggiungi '+D.nome); b.innerHTML=`<img src="${D.src}" alt="">`;
+    b.onclick=()=> D.k==='cappello' ? aggiungiCappello() : aggiungi(R['s-'+D.k], D.nome, {x:.82, y:.85, s:.36, r:-6});
+    $('decorazioni').appendChild(b);
+  }
+}
+document.querySelectorAll('[data-formato]').forEach(b=>b.onclick=()=>{
+  stato.formato=b.dataset.formato; document.querySelectorAll('[data-formato]').forEach(x=>x.setAttribute('aria-pressed',x===b)); disegna(); });
+$('file').onchange=e=>{ const f=e.target.files[0]; if(!f) return;
+  carica(URL.createObjectURL(f)).then(img=>{ stato.foto=img; stato.fx=stato.fy=0; stato.zoom=1; $('zoom').value=1; disegna(); }); };
+$('hector').onclick=()=>{ stato.foto=R.hector; stato.fx=stato.fy=0; stato.zoom=1; $('zoom').value=1; disegna(); };
+$('zoom').oninput=e=>{ stato.zoom=+e.target.value; disegna(); };
+$('firma').oninput=()=>disegna();
+
+/* ---------- scarica e condividi ---------- */
+const nomeFile=()=>`kostunbott-${stato.modello}-${stato.formato}.png`;
+function bigliettoBlob(){ return new Promise(ok=>{ disegna(true); cv.toBlob(b=>{ disegna(); ok(b); },'image/png'); }); }
+function scaricaBlob(b,nome){ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000); }
+$('scarica').onclick=async()=>scaricaBlob(await bigliettoBlob(), nomeFile());
+const puoCondividere = f => !!(navigator.canShare && navigator.canShare({files:f}));
+if (puoCondividere([new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'})])){
+  $('condividi').hidden=false; $('condividi-stk').hidden=false;
+}
+$('condividi').onclick=async()=>{ const f=new File([await bigliettoBlob()], nomeFile(), {type:'image/png'});
+  try { await navigator.share({files:[f], title:'Auguri da Kostunbott', text:'#Kostunbott · kostunbott.com'}); } catch(e){} };
+
+/* ---------- sticker ---------- */
+const blobDa = src => fetch(src).then(r=>r.blob());
+async function pngDa(src){ const img=await carica(src); const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; c.getContext('2d').drawImage(img,0,0);
+  return new Promise(ok=>c.toBlob(ok,'image/png')); }
+function costruisciSticker(){
+  const g=$('griglia-stk');
+  for (const S of STICKER){
+    const src=IMG['s-'+S.k], d=document.createElement('div'); d.className='stk';
+    d.innerHTML=`<img src="${src}" alt="${S.nome}"><p>${S.nome}</p><div class="scelte"></div>`;
+    const sc=d.querySelector('.scelte');
+    const bP=document.createElement('button'); bP.className='btn-piccolo'; bP.textContent='PNG'; bP.onclick=async()=>scaricaBlob(await pngDa(src), `kostunbott-${S.k}.png`);
+    const bW=document.createElement('button'); bW.className='btn-piccolo'; bW.textContent='WebP'; bW.onclick=async()=>scaricaBlob(await blobDa(src), `kostunbott-${S.k}.webp`);
+    sc.append(bP,bW);
+    if (!$('condividi').hidden){ const bS=document.createElement('button'); bS.className='btn-piccolo'; bS.textContent='Condividi';
+      bS.onclick=async()=>{ const f=new File([await pngDa(src)], `kostunbott-${S.k}.png`, {type:'image/png'}); try{ await navigator.share({files:[f]}); }catch(e){} }; sc.append(bS); }
+    g.appendChild(d);
+  }
+}
+// ZIP senza compressione (i file sono già compressi), costruito nel browser
+function crc32(u){ let c=~0; for (let i=0;i<u.length;i++){ c^=u[i]; for (let k=0;k<8;k++) c=(c>>>1)^(0xEDB88320&-(c&1)); } return ~c>>>0; }
+function zip(files){
+  const enc=new TextEncoder(), parti=[], centrale=[]; let off=0; const ora=0, data=((2026-1980)<<9)|(12<<5)|24;
+  for (const f of files){
+    const n=enc.encode(f.nome), crc=crc32(f.dati), sz=f.dati.length;
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true); h.setUint16(10,ora,true); h.setUint16(12,data,true);
+    h.setUint32(14,crc,true); h.setUint32(18,sz,true); h.setUint32(22,sz,true); h.setUint16(26,n.length,true); h.setUint16(28,0,true);
+    parti.push(new Uint8Array(h.buffer), n, f.dati);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true); c.setUint16(12,ora,true); c.setUint16(14,data,true);
+    c.setUint32(16,crc,true); c.setUint32(20,sz,true); c.setUint32(24,sz,true); c.setUint16(28,n.length,true); c.setUint32(42,off,true);
+    centrale.push(new Uint8Array(c.buffer), n); off+=30+n.length+sz;
+  }
+  const cd=centrale.reduce((a,b)=>a+b.length,0), e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cd,true); e.setUint32(16,off,true);
+  return new Blob([...parti,...centrale,new Uint8Array(e.buffer)],{type:'application/zip'});
+}
+async function filesSticker(){
+  const out=[]; const u8=b=>b.arrayBuffer().then(a=>new Uint8Array(a));
+  for (const S of STICKER){ const src=IMG['s-'+S.k];
+    out.push({nome:`webp/${S.k}.webp`, dati:await u8(await blobDa(src))});
+    out.push({nome:`png/${S.k}.png`, dati:await u8(await pngDa(src))}); }
+  out.push({nome:'tray_96x96.png', dati:await u8(await blobDa(IMG.tray))});
+  out.push({nome:'LEGGIMI.txt', dati:new TextEncoder().encode(
+`Sticker Kostunbott · Buone feste 36535
+
+png/  -> per WhatsApp Web/Desktop: chat > emoji > Sticker > Crea > scegli il file.
+webp/ -> per creare un pacchetto con un'app per sticker (es. Sticker Maker):
+         nuovo pacchetto "Kostunbott Feste", importa i 9 WebP e tray_96x96.png come icona.
+
+Galactic Powder Ephemera, il romanzo di Hector Starborne: kostunbott.com
+`)});
+  return out;
+}
+$('zip').onclick=async()=>{ $('zip').disabled=true; try { scaricaBlob(zip(await filesSticker()),'kostunbott-sticker-feste.zip'); } finally { $('zip').disabled=false; } };
+$('condividi-stk').onclick=async()=>{ const f=[]; for (const S of STICKER) f.push(new File([await pngDa(IMG['s-'+S.k])], `kostunbott-${S.k}.png`, {type:'image/png'}));
+  try { await navigator.share({files:f}); } catch(e){} };
+
+/* ---------- avvio ---------- */
+(async()=>{
+  const voci=Object.entries(IMG);
+  await Promise.all(voci.map(([k,src])=>carica(src).then(i=>R[k]=i)));
+  R.cappello=await carica('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(HAT_SVG));
+  try { await Promise.all(['700 100px "Noto Serif"','italic 600 58px "Noto Serif"','900 40px "Noto Sans"','500 25px "Noto Sans"','700 22px "Noto Sans Mono"','900 52px "Noto Sans Mono"'].map(f=>document.fonts.load(f))); } catch(e){}
+  costruisciPannello(); costruisciSticker();
+  stato.livelli.push({img:R.cappello, nome:'Cappello', x:.5, y:.08, s:.486, r:-8, flip:false, dentro:false});
+  aggiornaElenco(); disegna();
+  document.fonts.ready.then(()=>disegna());
+})();
+</script>
+</body>
+</html>
