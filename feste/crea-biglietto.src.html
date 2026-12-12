@@ -50,6 +50,7 @@ input[type=range]{width:100%;accent-color:var(--bronzo)}
 .galleria-el.deco img{height:48px}
 #selezione{border:1px solid var(--bronzo);border-radius:10px;padding:14px;background:#1a1510;margin-top:12px}
 #selezione label.campo{margin-top:10px}
+.btn-specchia{background:#0e4a52;color:#bffcff;border:0;padding:8px 12px;font-size:13px}
 .btn-elimina{background:#c8102e;color:#fff;border:0;padding:8px 12px;font-size:13px}
 #elenco-box{margin-top:12px;background:var(--titanio);border:1px solid var(--linea);border-radius:10px;padding:12px 14px}
 #elenco-box h2{font:700 12px/1 var(--mono);letter-spacing:.2em;color:var(--bronzo);text-transform:uppercase;margin:0 0 8px}
@@ -89,14 +90,13 @@ footer a{color:var(--bronzo-chiaro)}
 <main id="crea">
   <div class="tela">
     <canvas id="tela" width="1080" height="1350" aria-label="Anteprima del biglietto"></canvas>
-    <p class="suggerimento">Trascina la foto per spostarla · tocca un personaggio per spostarlo · la ✕ rossa lo toglie</p>
+    <p class="suggerimento">Trascina la foto per spostarla · tocca un elemento per spostarlo · ⇄ lo specchia · ✕ lo toglie</p>
     <div id="selezione" hidden>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="sel-nome" style="margin:0">Elemento</h2><button type="button" id="sVia2" class="btn-elimina">✕ Togli</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="sel-nome" style="margin:0">Elemento</h2><span style="display:flex;gap:6px"><button type="button" id="sFlip2" class="btn-specchia">⇄ Specchia</button><button type="button" id="sVia2" class="btn-elimina">✕ Togli</button></span></div>
       <label class="campo">Grandezza<input type="range" id="sGrand" min="0.05" max="3" step="0.01"></label>
       <label class="campo">Inclinazione<input type="range" id="sRot" min="-180" max="180" step="1"></label>
       <label class="riga" style="margin:6px 0 10px"><input type="checkbox" id="sDentro"> Dentro la foto (tagliato dalla cornice)</label>
       <div class="scelte">
-        <button type="button" id="sFlip">Specchia</button>
         <button type="button" id="sSu">Avanti</button>
         <button type="button" id="sGiu">Indietro</button>
         <button type="button" id="sVia">Elimina</button>
@@ -131,11 +131,20 @@ footer a{color:var(--bronzo-chiaro)}
       <div class="galleria-el" id="personaggi"></div>
     </div>
     <div>
-      <h2>5 · Decorazioni</h2>
+      <h2>5 · Addobbi</h2>
+      <p class="piccolo" style="margin-bottom:8px">Tocca per aggiungere. Sulla foto: trascina per spostare, rotellina per ingrandire, <b>⇄</b> per specchiare, <b>✕</b> per togliere.</p>
+      <div class="galleria-el deco" id="addobbi"></div>
+    </div>
+    <div>
+      <h2>6 · Oggetti Kostunbott</h2>
+      <div class="galleria-el deco" id="oggetti"></div>
+    </div>
+    <div>
+      <h2>7 · Sticker</h2>
       <div class="galleria-el deco" id="decorazioni"></div>
     </div>
     <div>
-      <h2>6 · Firma</h2>
+      <h2>8 · Firma</h2>
       <label class="campo">Auguri da…<input type="text" id="firma" maxlength="40" placeholder="Il tuo nome"></label>
     </div>
     <div>
@@ -166,7 +175,6 @@ footer a{color:var(--bronzo-chiaro)}
 
 <script>
 const IMG = "__IMMAGINI__";
-const HAT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240"><defs><pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#d8d2c6"/><circle cx="11" cy="10" r="2.5" fill="#d8d2c6"/></pattern></defs><path d="M40 190 C 60 110 110 40 190 30 C 240 25 275 60 268 120 C 262 150 250 160 238 168 C 245 120 228 85 200 90 C 165 98 160 160 170 200 Z" fill="#c8102e"/><path d="M200 90 C 228 85 245 120 238 168 C 250 160 262 150 268 120 C 262 140 250 148 240 150 C 238 118 225 95 200 90 Z" fill="#8f0b20"/><path d="M60 165 C 110 150 170 155 200 175" stroke="#ffffff22" stroke-width="10" fill="none"/><rect x="22" y="172" width="196" height="54" rx="27" fill="#f4f1ea"/><rect x="22" y="172" width="196" height="54" rx="27" fill="url(#p)" opacity=".5"/><circle cx="244" cy="180" r="30" fill="#f4f1ea"/><circle cx="236" cy="172" r="10" fill="#fff"/></svg>`;
 
 const PERSONAGGI = [
   {k:'hector-intero', nome:'Hector'},
@@ -183,6 +191,42 @@ const PERSONAGGI = [
   {k:'krell', nome:'Krell', alto:.85},
   {k:'penjoken', nome:'PenJokEn'},
   {k:'hector-cavi', nome:'Hector nei cavi', alto:.62},
+];
+const ADDOBBI = [   // x,y,s,r: posizione iniziale (frazioni della cornice)
+  {k:'cappello', nome:'Cappello di Babbo Natale', x:.5, y:.08, s:.486, r:-8},
+  {k:'elfo', nome:'Cappello da elfo', x:.5, y:.1, s:.45, r:6},
+  {k:'corna-renna', nome:'Corna da renna', x:.5, y:.12, s:.55},
+  {k:'naso-renna', nome:'Naso da renna', x:.5, y:.45, s:.09},
+  {k:'barba', nome:'Barba di Babbo Natale', x:.5, y:.62, s:.34},
+  {k:'occhiali-36536', nome:'Occhiali 36536', x:.5, y:.38, s:.5},
+  {k:'cappellino-festa', nome:'Cappellino da festa', x:.5, y:.1, s:.22, r:-10},
+  {k:'calici', nome:'Calici', x:.8, y:.78, s:.3, r:-4},
+  {k:'stelle-filanti', nome:'Stelle filanti', x:.5, y:.12, s:.5},
+  {k:'regalo', nome:'Regalo', x:.82, y:.84, s:.26, r:-6},
+  {k:'albero', nome:'Albero', x:.84, y:.78, s:.28},
+  {k:'pallina', nome:'Pallina', x:.18, y:.2, s:.2, r:8},
+  {k:'stella', nome:'Stella', x:.85, y:.15, s:.2, r:10},
+  {k:'campanelle', nome:'Campanelle', x:.82, y:.18, s:.26},
+  {k:'agrifoglio', nome:'Agrifoglio', x:.18, y:.12, s:.3, r:-12},
+  {k:'fiocco-neve', nome:'Fiocco di neve', x:.15, y:.18, s:.18},
+  {k:'bastoncino', nome:'Bastoncino di zucchero', x:.12, y:.78, s:.16, r:-12},
+  {k:'pupazzo', nome:'Pupazzo di neve', x:.16, y:.78, s:.26},
+];
+const OGGETTI = [   // dal catalogo kostunbott.com
+  {k:'kk3-urban', nome:'Giubbotto KK3 Urban'},
+  {k:'kk2-sgnafurz', nome:'Giubbotto KK2 «Sgnafürz»'},
+  {k:'kk3-raw', nome:'Giubbotto KK3 Raw'},
+  {k:'pearwatch-arancio', nome:'PEARWatch arancio'},
+  {k:'pearwatch-grigio', nome:'PEARWatch grigio'},
+  {k:'badge-omnicorp', nome:'Badge Omni-Corp'},
+  {k:'multiutensile-nexus', nome:'Multiutensile Nexus'},
+  {k:'fondina-nexus', nome:'Fondina Nexus'},
+  {k:'cavetto', nome:'Cavetto USB di servizio'},
+  {k:'pendolo', nome:'Pendolo di alluminio'},
+  {k:'maglietta', nome:'Maglietta «Nosce te ipsum»'},
+  {k:'toppa-cis', nome:'Toppa C.I.S.'},
+  {k:'toppa-nosce-scritta', nome:'Toppa «Nosce te ipsum»'},
+  {k:'toppa-posteriore', nome:'Toppa posteriore'},
 ];
 const STICKER = [
   {k:'01-logo-natale', nome:'Logo con cappello'},
@@ -308,6 +352,17 @@ function riquadroSel(l,c){
   let x=m.cx+lx*Math.cos(a)-ly*Math.sin(a), y=m.cy+lx*Math.sin(a)+ly*Math.cos(a);
   const rr=34; x=Math.min(W-rr-6,Math.max(rr+6,x)); y=Math.min(cv.height-rr-6,Math.max(rr+6,y));
   stato.xBtn={x,y,r:rr+8};
+  // pulsante ⇄ (specchia) nell'angolo in alto a sinistra
+  const fx0=-m.w/2-6; let fx=m.cx+fx0*Math.cos(a)-ly*Math.sin(a), fy=m.cy+fx0*Math.sin(a)+ly*Math.cos(a);
+  fx=Math.min(W-rr-6,Math.max(rr+6,fx)); fy=Math.min(cv.height-rr-6,Math.max(rr+6,fy));
+  if (Math.hypot(fx-x,fy-y)<2*rr+8) fx=x-2*rr-12;   // elemento piccolo: affianca i due pulsanti
+  stato.fBtn={x:fx,y:fy,r:rr+8};
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=12; ctx.fillStyle='#0e7c87'; ctx.beginPath(); ctx.arc(fx,fy,rr,0,7); ctx.fill();
+  ctx.shadowColor='transparent'; ctx.fillStyle='#fff'; ctx.strokeStyle='#fff'; ctx.lineWidth=5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(fx-15,fy); ctx.lineTo(fx+15,fy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(fx-20,fy); ctx.lineTo(fx-9,fy-9); ctx.lineTo(fx-9,fy+9); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(fx+20,fy); ctx.lineTo(fx+9,fy-9); ctx.lineTo(fx+9,fy+9); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(fx,fy-20); ctx.lineTo(fx,fy+20); ctx.lineWidth=2; ctx.setLineDash([4,4]); ctx.stroke(); ctx.restore();
   ctx.save(); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=12; ctx.fillStyle='#c8102e'; ctx.beginPath(); ctx.arc(x,y,rr,0,7); ctx.fill();
   ctx.shadowColor='transparent'; ctx.strokeStyle='#fff'; ctx.lineWidth=7; ctx.lineCap='round';
   ctx.beginPath(); ctx.moveTo(x-12,y-12); ctx.lineTo(x+12,y+12); ctx.moveTo(x+12,y-12); ctx.lineTo(x-12,y+12); ctx.stroke(); ctx.restore();
@@ -317,7 +372,7 @@ function aggiungi(img, nome, o={}){
   const l={img, nome, x:o.x??.5, y:o.y??.5, s:o.s??.4, r:o.r??0, flip:false, dentro:o.dentro??false};
   stato.livelli.push(l); seleziona(l); disegna();
 }
-function aggiungiCappello(o={}){ aggiungi(R.cappello,'Cappello',{x:.5,y:.08,s:.486,r:-8,...o}); }
+function aggiungiAddobbo(A){ aggiungi(R['a-'+A.k], A.nome, {x:A.x, y:A.y, s:A.s, r:A.r||0}); }
 
 /* ---------- modelli ---------- */
 const MODELLI = {
@@ -451,14 +506,15 @@ function aggiornaElenco(){
     li.append(b,x); ul.appendChild(li); });
 }
 function seleziona(l){
-  stato.sel=l; stato.xBtn=null; $('selezione').hidden=!l; aggiornaElenco();
+  stato.sel=l; stato.xBtn=stato.fBtn=null; $('selezione').hidden=!l; aggiornaElenco();
   if (!l) return;
   $('sel-nome').textContent=l.nome; $('sGrand').value=l.s; $('sRot').value=l.r; $('sDentro').checked=l.dentro;
 }
 $('sGrand').oninput=e=>{ if(stato.sel){ stato.sel.s=+e.target.value; disegna(); } };
 $('sRot').oninput=e=>{ if(stato.sel){ stato.sel.r=+e.target.value; disegna(); } };
 $('sDentro').onchange=e=>{ if(stato.sel){ stato.sel.dentro=e.target.checked; disegna(); } };
-$('sFlip').onclick=()=>{ if(stato.sel){ stato.sel.flip=!stato.sel.flip; disegna(); } };
+function specchia(){ if(stato.sel){ stato.sel.flip=!stato.sel.flip; disegna(); } }
+$('sFlip2').onclick=specchia;
 const sposta=d=>{ const L=stato.livelli, i=L.indexOf(stato.sel), j=i+d; if (i<0||j<0||j>=L.length) return; [L[i],L[j]]=[L[j],L[i]]; disegna(); };
 $('sSu').onclick=()=>sposta(1); $('sGiu').onclick=()=>sposta(-1);
 $('sVia').onclick=()=>{ if (stato.sel) togli(stato.sel); }; $('sVia2').onclick=()=>{ if (stato.sel) togli(stato.sel); };
@@ -470,6 +526,7 @@ function punto(e){ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.le
 cv.addEventListener('pointerdown',e=>{
   const p=punto(e), c=cornice();
   if (stato.sel && stato.xBtn && Math.hypot(p.x-stato.xBtn.x,p.y-stato.xBtn.y)<stato.xBtn.r){ togli(stato.sel); return; }
+  if (stato.sel && stato.fBtn && Math.hypot(p.x-stato.fBtn.x,p.y-stato.fBtn.y)<stato.fBtn.r){ specchia(); return; }
   const l=[...stato.livelli].reverse().find(l=>colpito(l,c,p));
   if (l){ seleziona(l); presa={tipo:'livello', l, p, ox:l.x, oy:l.y}; }
   else { seleziona(null);
@@ -507,12 +564,11 @@ function costruisciPannello(){
       aggiungi(img, P.nome, {x:.74, y:1-alto/2, s, dentro:true}); };
     $('personaggi').appendChild(b);
   }
-  const deco=[{k:'cappello', nome:'Cappello', src:R.cappello.src}, ...STICKER.map(S=>({k:S.k, nome:S.nome, src:IMG['s-'+S.k]}))];
-  for (const D of deco){
-    const b=document.createElement('button'); b.type='button'; b.title=D.nome; b.setAttribute('aria-label','Aggiungi '+D.nome); b.innerHTML=`<img src="${D.src}" alt="">`;
-    b.onclick=()=> D.k==='cappello' ? aggiungiCappello() : aggiungi(R['s-'+D.k], D.nome, {x:.82, y:.85, s:.36, r:-6});
-    $('decorazioni').appendChild(b);
-  }
+  const miniatura=(box,src,nome,fa)=>{ const b=document.createElement('button'); b.type='button'; b.title=nome; b.setAttribute('aria-label','Aggiungi '+nome);
+    b.innerHTML=`<img src="${src}" alt="">`; b.onclick=fa; $(box).appendChild(b); };
+  for (const A of ADDOBBI) miniatura('addobbi', IMG['a-'+A.k], A.nome, ()=>aggiungiAddobbo(A));
+  for (const O of OGGETTI) miniatura('oggetti', IMG['o-'+O.k], O.nome, ()=>aggiungi(R['o-'+O.k], O.nome, {x:.78, y:.8, s:.32, r:-6}));
+  for (const S of STICKER) miniatura('decorazioni', IMG['s-'+S.k], S.nome, ()=>aggiungi(R['s-'+S.k], S.nome, {x:.82, y:.85, s:.36, r:-6}));
 }
 document.querySelectorAll('[data-formato]').forEach(b=>b.onclick=()=>{
   stato.formato=b.dataset.formato; document.querySelectorAll('[data-formato]').forEach(x=>x.setAttribute('aria-pressed',x===b)); disegna(); });
@@ -596,10 +652,9 @@ $('condividi-stk').onclick=async()=>{ const f=[]; for (const S of STICKER) f.pus
 (async()=>{
   const voci=Object.entries(IMG);
   await Promise.all(voci.map(([k,src])=>carica(src).then(i=>R[k]=i)));
-  R.cappello=await carica('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(HAT_SVG));
   try { await Promise.all(['700 100px "Noto Serif"','italic 600 58px "Noto Serif"','900 40px "Noto Sans"','500 25px "Noto Sans"','700 22px "Noto Sans Mono"','900 52px "Noto Sans Mono"'].map(f=>document.fonts.load(f))); } catch(e){}
   costruisciPannello(); costruisciSticker();
-  stato.livelli.push({img:R.cappello, nome:'Cappello', x:.5, y:.08, s:.486, r:-8, flip:false, dentro:false});
+  const C=ADDOBBI[0]; stato.livelli.push({img:R['a-cappello'], nome:C.nome, x:C.x, y:C.y, s:C.s, r:C.r, flip:false, dentro:false});
   aggiornaElenco(); disegna();
   document.fonts.ready.then(()=>disegna());
 })();

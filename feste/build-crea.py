@@ -8,7 +8,7 @@ Uso: python3 feste/build-crea.py   (serve ImageMagick)
 import base64, json, pathlib, subprocess
 
 qui = pathlib.Path(__file__).resolve().parent
-MIME = {"png": "image/png", "jpg": "image/jpeg", "webp": "image/webp"}
+MIME = {"png": "image/png", "jpg": "image/jpeg", "webp": "image/webp", "svg": "image/svg+xml"}
 
 def data_uri(percorso, larghezza=None, formato=None):
     percorso = pathlib.Path(percorso)
@@ -28,6 +28,10 @@ img = {
 }
 for f in sorted((qui / "img/personaggi").glob("*.webp")):
     img["p-" + f.stem] = data_uri(f)
+for f in sorted((qui / "img/addobbi").glob("*.svg")):
+    img["a-" + f.stem] = data_uri(f)
+for f in sorted((qui / "img/oggetti").glob("*.webp")):
+    img["o-" + f.stem] = data_uri(f, 360)
 for f in sorted((qui / "export/sticker-whatsapp").glob("0*.webp")):
     img["s-" + f.stem] = data_uri(f)
 
